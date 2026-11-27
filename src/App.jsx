@@ -1,88 +1,123 @@
-import React, { useState, useEffect } from "react";
+import { useEffect } from "react";
+import { FiArrowUpRight, FiGithub, FiLinkedin, FiMail } from "react-icons/fi";
+import { FaSpotify, FaXTwitter, FaYoutube } from "react-icons/fa6";
+import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
+import Experience from "./components/Experience";
 import Projects from "./components/Projects";
-import Contact from "./components/Contact";
 import Skills from "./components/Skills";
-import Loader from "./components/Loader";
-import Navbar from "./components/Navbar";
-import ScrollTopButton from "./components/ScrollTopButton";
-import SkyBackground from "./components/Skybackground ";
+import Education from "./components/Education";
+import Chess from "./components/Chess";
+import Writing from "./components/Writing";
+import Contact from "./components/Contact";
+import { profile } from "./data/portfolio";
+import { FaInstagram } from "react-icons/fa";
 
-// Section order must match SUN_POSITIONS in SkyBackground
-const SECTION_IDS = ["home", "about", "projects", "skills", "contact"];
-
-function App() {
-  const [loading, setLoading] = useState(true);
-  const [sectionIndex, setSectionIndex] = useState(0);
-
+export default function App() {
   useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), 2800);
-    return () => clearTimeout(timer);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target.classList.add("is-visible");
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -35px 0px" },
+    );
+    document
+      .querySelectorAll(".reveal")
+      .forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    if (loading) return;
-
-    const pairs = [];
-
-    SECTION_IDS.forEach((id, index) => {
-      const el = document.getElementById(id);
-      if (!el) return;
-
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting) setSectionIndex(index);
-        },
-        {
-          root: document.getElementById("scroll-container"),
-          threshold: 0.45,
-        },
-      );
-
-      observer.observe(el);
-      pairs.push({ observer, el });
-    });
-
-    return () => pairs.forEach(({ observer, el }) => observer.unobserve(el));
-  }, [loading]);
-
-  if (loading) return <Loader />;
-
   return (
-    <div className="relative overflow-x-hidden">
-      <SkyBackground sectionIndex={sectionIndex} />
+    <div className="site-shell">
+      <Navbar />
+      <main>
+        <Hero />
+        <About />
+        <Experience />
+        <Projects />
+        <Skills />
+        <Education />
+        <Chess />
+        <Writing />
+        <Contact />
+      </main>
+      <footer className="site-footer">
+        <div className="footer-inner">
+          <p>Designed and built with intention by Suprim Bhattarai.</p>
+          <div className="footer-links">
+            <a
+              href={profile.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+            >
+              <FiGithub />
+            </a>
 
-      <div
-        id="scroll-container"
-        className="relative z-10 h-screen snap-y snap-mandatory overflow-y-scroll overflow-x-hidden scroll-smooth"
-      >
-        <Navbar sectionIndex={sectionIndex} />
+            <a
+              href={profile.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+            >
+              <FiLinkedin />
+            </a>
 
-        <div className="snap-start" id="home">
-          <Hero />
+            <a
+              href={profile.x}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="X"
+            >
+              <FaXTwitter />
+            </a>
+
+            <a
+              href={profile.youtube}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="YouTube"
+            >
+              <FaYoutube />
+            </a>
+
+            <a
+              href={profile.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+            >
+              <FaInstagram />
+            </a>
+
+            <a
+              href={profile.spotify}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Spotify"
+            >
+              <FaSpotify />
+            </a>
+
+            <a href={`mailto:${profile.email}`} aria-label="Email">
+              <FiMail />
+            </a>
+
+            <a href="#home" aria-label="Back to top">
+              <FiArrowUpRight />
+            </a>
+          </div>
         </div>
-
-        <div className="snap-start" id="about">
-          <About />
+        <div className="footer-bottom">
+          <span>© {new Date().getFullYear()} Suprim Bhattarai</span>
+          <span>
+            Built in Kathmandu, Nepal <span className="footer-dot">●</span>
+          </span>
         </div>
-
-        <div className="snap-start mt-8" id="projects">
-          <Projects />
-        </div>
-
-        <div className="snap-start" id="skills">
-          <Skills />
-        </div>
-
-        <div className="snap-start" id="contact">
-          <Contact />
-        </div>
-
-        <ScrollTopButton />
-      </div>
+      </footer>
     </div>
   );
 }
-
-export default App;
