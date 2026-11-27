@@ -43,7 +43,7 @@ export default function Navbar() {
             Get in touch <FiArrowUpRight />
           </a>
         </div>
-        <a className="nav-contact" href={`mailto:${profile.email}`}>
+        <a className="nav-contact" href="#contact">
           Let’s talk <FiArrowUpRight />
         </a>
         <button

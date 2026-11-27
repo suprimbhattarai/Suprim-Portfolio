@@ -51,13 +51,15 @@ export default function Contact() {
             </div>
             <a
               className="contact-detail"
-              href={`tel:${profile.phone.replace(/\s/g, "")}`}
+              href={`https://wa.me/${profile.phone.replace(/\D/g, "")}`}
+              target="_blank"
+              rel="noopener noreferrer"
             >
               <span>
                 <FiPhone />
               </span>
               <div>
-                <small>PHONE</small>
+                <small>WHATSAPP</small>
                 <strong>{profile.phone}</strong>
               </div>
               <FiArrowUpRight className="detail-arrow" />
