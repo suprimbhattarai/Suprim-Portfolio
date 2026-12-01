@@ -46,7 +46,7 @@ export default function App() {
       </main>
       <footer className="site-footer">
         <div className="footer-inner">
-          <p>Designed and built with intention by Suprim Bhattarai.</p>
+          <p>intentions by Suprim Bhattarai</p>
           <div className="footer-links">
             <a
               href={profile.github}
@@ -113,9 +113,7 @@ export default function App() {
         </div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} Suprim Bhattarai</span>
-          <span>
-            Built in Kathmandu, Nepal <span className="footer-dot">●</span>
-          </span>
+          <span>Kathmandu, Nepal</span>
         </div>
       </footer>
     </div>
