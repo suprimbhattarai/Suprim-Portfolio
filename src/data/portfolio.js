@@ -1,4 +1,4 @@
-import resumeFile from "../assets/Suprim_Bhattarai_Resume_2026.pdf";
+import resumeFile from "../assets/Suprim_Bhattarai_Resume_2027.pdf";
 import sipCover from "../assets/sipndip.png";
 import myclistalImage from "../assets/myclistal1.png";
 import homesphereImage from "../assets/homesphere.png";
@@ -6,6 +6,9 @@ import roomsewaImage from "../assets/room.png";
 import buyEAppImage from "../assets/buyeapp.png";
 import eatEaseImage from "../assets/eat2.png";
 import emisCover from "../assets/emis-cover.svg";
+import palmMindImage from "../assets/palm-mind.png";
+import semanticRetrievalImage from "../assets/semantic-retrieval.png";
+import secureAgentImage from "../assets/secure-agent.png";
 
 export const profile = {
   name: "Suprim Bhattarai",
@@ -29,7 +32,7 @@ export const experiences = [
     company: "MansaTech Group",
     location: "Remote · Auckland, New Zealand",
     role: "Full Stack Developer Intern → Junior Full Stack Developer",
-    period: "Sep 2025 — Present",
+    period: "Sep 2025 — Oct 2026",
     website: "https://mansatechgroup.com",
     points: [
       "Engineer backend services with Node.js, Express.js, and MongoDB for production web applications.",
@@ -55,6 +58,69 @@ export const experiences = [
 export const projects = [
   {
     number: "01",
+    name: "Secure AI Agent & MCP Reliability Framework",
+    type: "AI · Agent security research",
+    image: secureAgentImage,
+    description:
+      "A security-focused AI agent framework using Claude, LangGraph, and MCP. Focuses on deny-by-default tool access, schema validation, prompt injection defenses, human approval, and audit logging, with controlled tool-poisoning experiments planned.",
+    stack: [
+      "Python",
+      "FastAPI",
+      "Claude",
+      "LangGraph",
+      "MCP",
+      "PostgreSQL",
+      "React",
+    ],
+    link: "https://github.com/suprimbhattarai/Secure-AI-Agent-MCP-Reliability-Framework",
+    linkLabel: "View GitHub repository",
+    note: "In progress",
+  },
+  {
+    number: "02",
+    name: "Palm Mind AI Assistant",
+    type: "AI · RAG document assistant",
+    image: palmMindImage,
+    description:
+      "A document assistant with a custom RAG pipeline that answers questions from uploaded files and provides source references. Includes a conversational booking workflow and automated tests covering booking, chat, and document features.",
+    stack: ["FastAPI", "React", "Qdrant", "PostgreSQL", "Redis", "RAG"],
+    link: "https://github.com/suprimbhattarai",
+    linkLabel: "View GitHub profile",
+    note: "Retrieval augmented generation",
+  },
+  {
+    number: "03",
+    name: "Multilingual Semantic Retrieval Engine",
+    type: "AI · Semantic search",
+    description:
+      "A multilingual search engine supporting English, Nepali, Romanized Nepali, and mixed-language queries. Improved Recall@5 from 0.39 with keyword search to 0.72 using hybrid search in a small pilot evaluation.",
+    stack: [
+      "Python",
+      "FastAPI",
+      "FAISS",
+      "Sentence Transformers",
+      "Hybrid Search",
+    ],
+    image: semanticRetrievalImage,
+    link: "https://github.com/suprimbhattarai",
+    linkLabel: "View GitHub profile",
+    note: "Recall@5: 0.72",
+  },
+  {
+    number: "04",
+    name: "BuyeApp",
+    type: "AI · Sustainability hackathon",
+    description:
+      "An LLM-powered ingredient scanner that analyzes food ingredients for potential health concerns. Presented at a sustainability hackathon.",
+    stack: ["Django", "React", "LLM Integration"],
+    image: buyEAppImage,
+    imageAlt: "AI-themed illustration from the original portfolio assets",
+    link: "https://github.com/suprimbhattarai",
+    linkLabel: "View GitHub profile",
+    note: "Generative AI project",
+  },
+  {
+    number: "05",
     name: "Sip-n-Dip",
     type: "Commercial platform",
     description:
@@ -67,7 +133,7 @@ export const projects = [
     note: "Production deployment",
   },
   {
-    number: "02",
+    number: "06",
     name: "MyClistal",
     type: "Client & service portal",
     description:
@@ -80,7 +146,7 @@ export const projects = [
     note: "Client-facing product",
   },
   {
-    number: "03",
+    number: "07",
     name: "HomeSphere",
     type: "Service booking platform",
     description:
@@ -93,33 +159,7 @@ export const projects = [
     note: "Real-time experience",
   },
   {
-    number: "04",
-    name: "Roomsewa",
-    type: "Responsive web experience",
-    description:
-      "A responsive room-rental landing page designed around clear information, usability, and a focused property-search experience.",
-    stack: ["React", "Tailwind CSS", "UI/UX"],
-    image: roomsewaImage,
-    imageAlt: "Roomsewa room rental website screenshot",
-    link: "https://roomsewa.com.np",
-    linkLabel: "Visit website",
-    note: "Responsive design",
-  },
-  {
-    number: "05",
-    name: "BuyeApp",
-    type: "AI · Sustainability hackathon",
-    description:
-      "An LLM-powered ingredient scanner that analyzes food ingredients for potential safety and health concerns. Presented at a sustainability hackathon.",
-    stack: ["Django", "React", "LLM Integration"],
-    image: buyEAppImage,
-    imageAlt: "AI-themed illustration from the original portfolio assets",
-    link: "https://github.com/suprimbhattarai",
-    linkLabel: "View GitHub profile",
-    note: "Generative AI project",
-  },
-  {
-    number: "06",
+    number: "08",
     name: "EAT EASE",
     type: "Restaurant seat booking",
     description:
@@ -132,7 +172,7 @@ export const projects = [
     note: "Booking workflow",
   },
   {
-    number: "07",
+    number: "09",
     name: "EMIS",
     type: "Education management system",
     description:
@@ -143,6 +183,19 @@ export const projects = [
     link: "https://github.com/suprimbhattarai",
     linkLabel: "View GitHub profile",
     note: "Backend-focused system",
+  },
+  {
+    number: "10",
+    name: "Roomsewa",
+    type: "Responsive web experience",
+    description:
+      "A responsive room-rental landing page designed around clear information, usability, and a focused property-search experience.",
+    stack: ["React", "Tailwind CSS", "UI/UX"],
+    image: roomsewaImage,
+    imageAlt: "Roomsewa room rental website screenshot",
+    link: "https://roomsewa.com.np",
+    linkLabel: "Visit website",
+    note: "Responsive design",
   },
 ];
 
